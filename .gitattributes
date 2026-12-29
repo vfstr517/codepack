@@ -1,0 +1,2 @@
+# The first line of src/cli.js breaks on Linux with Windows line ends.
+* text=auto eol=lf
