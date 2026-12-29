@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ignore from 'ignore';
 import { stripComments } from './comments.js';
+import { platformRules } from './platforms.js';
 import { ALWAYS_IGNORE, FALLBACK_IGNORE, isSecret } from './rules.js';
 
 const toPosix = (p) => p.split(path.sep).join('/');
@@ -94,11 +95,13 @@ function matchesOnly(name, only) {
 export function pack({
   target, cwd = process.cwd(), output, only = [],
   maxBytes = 200 * 1024, keepBlankLines = false, tree = true, noComments = false,
+  platforms = [],
 }) {
   target = path.resolve(cwd, target);
   const displayRoot = isInside(cwd, target) ? cwd : target;
   const base = findRepoRoot(target) ?? displayRoot;
   const onlyList = only.map((o) => o.trim().toLowerCase().replace(/^\*?\./, '')).filter(Boolean);
+  const platform = platformRules(platforms);
   const outputPath = output && path.resolve(cwd, output);
 
   const files = [];
@@ -120,7 +123,8 @@ export function pack({
   const builtIn = {
     dir: base,
     source: 'built-in',
-    matcher: ignore().add(ALWAYS_IGNORE).add(hasGitignore ? [] : FALLBACK_IGNORE),
+    matcher: ignore().add(ALWAYS_IGNORE).add(hasGitignore ? [] : FALLBACK_IGNORE)
+      .add(platform?.ignore ?? []),
   };
 
   const walk = (folder, customAbove, gitAbove) => {
@@ -135,6 +139,7 @@ export function pack({
     const gitHere = [...readLayer(folder, '.gitignore'), ...gitAbove];
     const layers = [...customHere, ...gitHere, builtIn];
     entries.sort((a, b) => b.isDirectory() - a.isDirectory() || a.name.localeCompare(b.name));
+    const names = new Set(entries.map((entry) => entry.name));
 
     for (const entry of entries) {
       const full = path.join(folder, entry.name);
@@ -150,6 +155,10 @@ export function pack({
         continue;
       }
       if (isDir) {
+        if (platform?.isOtherPlatform(entry.name, names)) {
+          skipped.builtIn.push(display(full) + '/');
+          continue;
+        }
         walk(full, customHere, gitHere);
         continue;
       }
@@ -158,6 +167,7 @@ export function pack({
         continue;
       }
       if (!matchesOnly(entry.name, onlyList)) continue;
+      if (platform && !matchesOnly(entry.name, platform.only)) continue;
       try {
         const { size } = fs.statSync(full);
         const tooLarge = size > maxBytes;

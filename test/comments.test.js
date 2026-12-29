@@ -129,6 +129,12 @@ steps:
   'Dockerfile': ['Dockerfile', `# a\nRUN echo "# no" \\\n  # b\n  && ls`, `RUN echo "# no" \\\n  && ls`],
   'JSON with comments': ['tsconfig.json', `{ // a\n "u": "http://x" /* b */ }`, `{\n "u": "http://x" }`],
   'Terraform': ['a.tf', 'a = "${f("#")}" # b\n// c\nd = <<EOF\n# no\nEOF', 'a = "${f("#")}"\nd = <<EOF\n# no\nEOF'],
+  'Xcode settings': ['a.xcconfig', '// a\nURL = x // b', 'URL = x'],
+  'iOS strings': ['a.strings', '/* a */\n"k" = "http://x /* no */"; // b', '"k" = "http://x /* no */";'],
+  'Pascal': ['a.pas', "{$MODE x}\n{ a }\ns := '{no}'; // b\n(* c *)", "{$MODE x}\ns := '{no}';"],
+  'GDScript': ['a.gd', 'var a = "# no" # yes\n# b', 'var a = "# no"'],
+  'QML': ['a.qml', 'Item { // a\n  url: "http://x"\n}', 'Item {\n  url: "http://x"\n}'],
+  'ProGuard': ['proguard-rules.pro', '# a\n-keep class a.** { *; }', '-keep class a.** { *; }'],
   'script found by its first line': ['run', `#!/usr/bin/env python3\nx = 1 # a`, `#!/usr/bin/env python3\nx = 1`],
   'unclosed comment or string is left alone': ['a.js', '`oops // a\nb /* c', '`oops\nb /* c'],
 };

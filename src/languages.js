@@ -100,9 +100,9 @@ const html = { type: 'html' };
 const yaml = { type: 'yaml' };
 
 const LANGUAGES = [
-  ['c h cc cpp cxx c++ hh hpp hxx ino m mm glsl vert frag geom comp hlsl wgsl metal cu cuh', c],
-  ['js jsx mjs cjs ts tsx mts cts es6', js],
-  ['json jsonc json5 webmanifest', { comments: [SLASH, BLOCK], strings: [DQ, SQ] }],
+  ['c h cc cpp cxx c++ hh hpp hxx ino m mm glsl vert frag geom comp hlsl shader gdshader inl wgsl metal pch cu cuh', c],
+  ['js jsx mjs cjs ts tsx mts cts es6 qml hx', js],
+  ['json jsonc json5 webmanifest asmdef arb xcstrings', { comments: [SLASH, BLOCK], strings: [DQ, SQ] }],
   ['css', css],
   ['scss less sass styl', scss],
   ['py pyi pyw pyx pxd', python],
@@ -149,6 +149,16 @@ const LANGUAGES = [
     ],
   }],
   ['sol proto prisma thrift jsonnet sv v svh vh d', { comments: [SLASH, BLOCK], strings: [DQ, SQ] }],
+  ['pas dpr dpk pp', {
+    // {$...} is a compiler setting, not a comment.
+    comments: [SLASH, /\{(?!\$)[\s\S]*?\}/y, /\(\*(?!\$)[\s\S]*?\*\)/y],
+    strings: [{ open: /'/y, close: "'", double: true }],
+  }],
+  ['gd', { comments: [HASH], strings: [TRIPLE_DQ, TRIPLE_SQ, DQ, SQ] }],
+  ['tscn tres', { comments: [/^[ \t]*;.*/my], strings: [DQ_MULTI] }],
+  ['aidl', { comments: [SLASH, BLOCK], strings: [DQ] }],
+  ['strings', { comments: [SLASH, BLOCK], strings: [DQ_MULTI] }],
+  ['xcconfig modulemap', { comments: [SLASH] }],
   ['zig', { comments: [SLASH], strings: [DQ], literals: [/\\\\.*/y, CHAR] }],
   ['php phtml', { ...php, type: 'php' }],
   ['rb rake gemspec ru cr podspec Gemfile Rakefile Podfile Fastfile Vagrantfile Brewfile', ruby],
@@ -216,11 +226,11 @@ const LANGUAGES = [
   ['cmake CMakeLists.txt', { comments: [/#\[(=*)\[[\s\S]*?\]\1\]/y, HASH], strings: [DQ_MULTI], literals: [/\\./y] }],
   ['mk mak Makefile GNUmakefile', { comments: [HASH], wordStart: true, literals: [/\\./y], strings: [DQ, SQ] }],
   ['dockerfile Containerfile', { ...hashLines, heredoc: shell.heredoc }],
-  ['ini cfg conf properties editorconfig service', iniLines],
-  ['env example sample template gitignore dockerignore npmignore requirements.txt robots.txt Procfile', hashLines],
+  ['ini cfg conf properties editorconfig service spec', iniLines],
+  ['env example sample template gitignore dockerignore npmignore requirements.txt robots.txt Procfile pro pri kv', hashLines],
   ['yml yaml', yaml],
   ['html htm xhtml vue svelte astro ejs erb hbs handlebars mustache njk jinja jinja2 j2 twig cshtml razor jsp', html],
-  ['xml xsl xslt xsd svg xaml csproj fsproj vbproj props targets plist resx', { type: 'xml' }],
+  ['xml xsl xslt xsd svg xaml csproj fsproj vbproj props targets plist resx storyboard xib entitlements stringsdict xcprivacy', { type: 'xml' }],
 ];
 
 const BY_NAME = new Map(LANGUAGES.flatMap(([names, lang]) =>

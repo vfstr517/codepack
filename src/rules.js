@@ -1,12 +1,16 @@
 // Never packed, and cannot be turned back on.
 const SECRET_PATTERNS = [
   /^\.env(rc|\..+)?$/,
-  /\.(pem|key|p12|pfx|jks|keystore|kdbx|ppk|tfstate|tfvars)$/,
+  /\.(pem|key|p12|pfx|jks|keystore|kdbx|ppk|p8|mobileprovision|tfstate|tfvars)$/,
   /\.tfstate\.backup$/,
   /^id_(rsa|dsa|ecdsa|ed25519)$/,
   /^\.(npmrc|netrc|pypirc|pgpass|htpasswd|git-credentials)$/,
   /^(credentials|secrets?)(\.(json|ya?ml|toml))?$/,
   /^service[-_]?account.*\.json$/,
+  // Android and iOS: Firebase keys, app signing and local settings
+  /^google-services\.json$/,
+  /^googleservice-info.*\.plist$/,
+  /^(local|key|keystore|signing)\.properties$/,
 ];
 const SAFE_ENV = /^\.env\.(example|sample|template)$/;
 
