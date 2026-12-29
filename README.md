@@ -15,7 +15,7 @@ Run one command in your project. codepack collects the code, leaves out what an 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```
-git clone https://github.com/YOUR-USERNAME/codepack.git
+git clone https://github.com/vfstr517/codepack.git
 cd codepack
 npm install
 npm install -g .
@@ -116,3 +116,7 @@ npm test
 | `src/comments.js` | Removing comments |
 | `src/languages.js` | How each language writes comments and strings |
 | `src/clipboard.js` | Copying to the clipboard |
+
+## License
+
+[MIT](LICENSE)

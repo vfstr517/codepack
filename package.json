@@ -2,6 +2,7 @@
   "name": "codepack",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Pack a project's code into one text file to paste into an AI",
   "type": "module",
   "bin": {
